@@ -22,7 +22,7 @@ So I rebuilt the platform in Astro, under one non-negotiable rule: **not a singl
 
 ---
 
-## I. A museum with live wiring
+## I. A Museum with Live Wiring
 
 Migrating a static site sounds straightforward until you respect its fossil record. Jekyll's default `date` permalink rule derives a post's public URL from front-matter `date`, even when the Markdown filename carries an earlier draft date. Four older essays in this archive carry mismatched filename versus front-matter dates (`2019-10-15`, `2021-11-10`, `2024-03-02`, and `2024-05-31`). Another (`2020-11-30-nanogenmo-2020-.md`) relies on Jekyll stripping a trailing hyphen during slugification. Another has an accidental typo in its permalink (`democritization-of-expertise`) that has lived on the open web since 2019.
 
@@ -38,7 +38,7 @@ None of this is glamorous work. All of it is what separates migrating a publicat
 
 ---
 
-## II. Dollar signs are not equations
+## II. Dollar Signs are Not Equations
 
 When you replace client-side MathJax 2.7.5 with build-time KaTeX (`remark-math` plus `rehype-katex`), equations arrive in the HTML already typeset with zero layout shift and zero external script blocking. The trap is immediate if you also write about consulting, economics, and GPU clusters.
 
@@ -50,7 +50,7 @@ The result is faster rendering and one rule you never have to think about while 
 
 ---
 
-## III. Two typefaces, two visual identities
+## III. Two Typefaces, Two Visual Identities
 
 Most technical blogs fall into one of two predictable templates: either sterile documentation grays with monospace headings trying too hard to signal engineering rigor, or glossy marketing gradients wrapped around thin copy. Neither suits a site that needs to carry four-thousand-word essays on statistical process control alongside supply-chain optimization case studies and live canvas simulations.
 
@@ -64,7 +64,7 @@ A handful of muted and accent shades in the original light-mode draft fell below
 
 ---
 
-## IV. Static tooling over framework weight
+## IV. Static Tooling over Framework Weight
 
 Every legacy Jekyll plugin or fragile client hack received a build-time or zero-framework replacement:
 
@@ -79,7 +79,7 @@ One subtle bug turned up during desktop testing of that sticky Table of Contents
 
 ---
 
-## V. Letting traffic logs edit the layout
+## V. Letting Traffic Guide the Layout
 
 Design intuition only gets you halfway; search and analytics logs tell you where readers actually bounce. Examining ninety days of Google Analytics 4 and Google Search Console data revealed two clear mismatches between what I assumed readers were doing and what they actually did:
 
@@ -96,7 +96,7 @@ Where analytics are enabled, an explicit consent banner ensures tracking scripts
 
 ---
 
-## VI. Infrastructure that stays out of the way
+## VI. Infrastructure that Stays Invisible
 
 A personal publication succeeds if publishing the next article feels as frictionless as writing Markdown, while keeping a decade of prior work unbroken. Static generation with Astro, strict content schemas, zero-framework progressive enhancement, and a small verification suite covering links, feeds, contrast, and live browser transitions achieve that cleanly.
 
