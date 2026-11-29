@@ -63,6 +63,6 @@ const {
 
     <Footer />
     <SearchModal />
-    {siteConfig.analytics.enabled && <CookieBanner />}
+    {siteConfig.analytics.enabled && siteConfig.analytics.requireConsent && <CookieBanner />}
   </body>
 </html>

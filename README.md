@@ -7,7 +7,7 @@ Personal portfolio, technical publication, and interactive research laboratory f
 ## Tech Stack
 
 - **Static Site Generator:** Astro 7 (`output: 'static'`, `site: 'https://victorangeloblancada.github.io'`)
-- **Content Architecture:** Typed Astro Content Collections (`src/content.config.ts`) for `blog`, `projects`, `lab`, `notes`, and `pages`
+- **Content Architecture:** Typed Astro Content Collections (`src/content.config.ts`) for `blog`, `projects`, `lab`, and `pages`
 - **Math & Code:** Build-time `remark-math` (`singleDollarTextMath: false`) + `rehype-katex` + Shiki dual light/dark themes + custom Jekyll compatibility plugin (`src/plugins/remark-jekyll-compat.ts`)
 - **Search:** Pagefind static full-text search (`Cmd/Ctrl + K` modal + `/search/` page)
 - **Syndication & Discovery:** `@astrojs/rss` (`/feed.xml`), `@astrojs/sitemap` (`/sitemap-index.xml` + `/sitemap.xml`), `public/robots.txt`, year/category/normalized-tag archives
@@ -53,7 +53,6 @@ All structured content lives under `src/content/`:
 | `blog` | `src/content/blog/` | Historical (2017–2026) and new technical articles (`.md` / `.mdx`) |
 | `projects` | `src/content/projects/` | Case studies with organization, role, impact metrics, stack, and status |
 | `lab` | `src/content/lab/` | Interactive browser experiments paired with a `componentId` |
-| `notes` | `src/content/notes/` | Shorter research and engineering observations |
 | `pages` | `src/content/pages/` | Migrated `/pages/*.html` biography, role summaries, and résumé downloads |
 
 ### Authoring Notes & Conventions
@@ -61,27 +60,6 @@ All structured content lives under `src/content/`:
 - **Optional Desktop TOC:** Long-form articles automatically show the sticky desktop Table of Contents rail when 3+ `##`/`###` headings exist; set `toc: false` or `toc: true` in front matter to override per post.
 - **Math Safety:** Use `$$...$$` for both inline and display KaTeX math so literal dollar currency amounts (e.g., `$400MM`, `$30,000`) in prose are never parsed as math.
 - **Assets:** Static files under `public/` (images, `.woff` fonts, videos, CSV datasets, downloadable CVs under `public/assets/files/`) are served directly at `/assets/...`.
-
----
-
-## Analytics Configuration (Gated Flag)
-
-Google Tag Manager (`GTM-5S5WB7M`) and Google Analytics 4 (`G-ERJECQ081H`) are **disabled by default** and gated behind an explicit configuration flag in `src/config/site.ts`.
-
-### Enabling Analytics
-- **Local / `.env` (optional, never commit `.env`):**
-  ```bash
-  PUBLIC_ENABLE_ANALYTICS=true
-  PUBLIC_GTM_ID=
-  PUBLIC_GA4_ID=
-  ```
-- **GitHub Actions Production Deployment:**
-  1. Open your GitHub repository → **Settings → Secrets and variables → Actions → Variables**.
-  2. Create repository variable `PUBLIC_ENABLE_ANALYTICS` and set its value to `true`.
-  3. Optionally override `PUBLIC_GTM_ID` or `PUBLIC_GA4_ID` if IDs change.
-  4. Re-run or trigger the **Deploy Astro Site to GitHub Pages** workflow.
-
-When `PUBLIC_ENABLE_ANALYTICS` is unset or `false`, no GTM/GA4 scripts or `<noscript>` iframes are emitted into the static HTML.
 
 ---
 

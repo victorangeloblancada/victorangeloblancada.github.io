@@ -36,7 +36,7 @@ import { siteConfig } from '../../config/site';
           <li><a href={siteConfig.author.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><a href={`mailto:${siteConfig.author.email}`}>Email</a></li>
           {
-            siteConfig.analytics.enabled && (
+            siteConfig.analytics.enabled && siteConfig.analytics.requireConsent && (
               <li>
                 <button type="button" class="footer-pref-btn" data-open-cookie-banner>
                   Cookie Preferences
