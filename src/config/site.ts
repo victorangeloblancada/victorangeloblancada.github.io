@@ -9,6 +9,12 @@ const envEnableAnalytics =
   typeof import.meta.env !== 'undefined' &&
   import.meta.env.PUBLIC_ENABLE_ANALYTICS === 'true';
 
+const envRequireAnalyticsConsent =
+  typeof import.meta !== 'undefined' &&
+  typeof import.meta.env !== 'undefined'
+    ? import.meta.env.PUBLIC_ANALYTICS_CONSENT_REQUIRED !== 'false'
+    : true;
+
 const CAREER_START_YEAR = 2014;
 const currentYear = new Date().getFullYear();
 const yearsExperience = currentYear - CAREER_START_YEAR;
@@ -43,12 +49,13 @@ export const siteConfig = {
     { label: 'Contact', href: '/contact/', matchPrefix: '/contact' },
   ] satisfies NavItem[],
   /**
-   * Analytics gated behind an explicit configuration flag (`PUBLIC_ENABLE_ANALYTICS=true`).
-   * Defaults to `false` so local builds and privacy-conscious deployments emit zero tracking scripts.
-   * See README.md ("Analytics Configuration") for enabling GTM & GA4.
+   * Analytics configuration (`PUBLIC_ENABLE_ANALYTICS=true` enables GTM/GA4).
+   * Set `PUBLIC_ANALYTICS_CONSENT_REQUIRED=false` (or `requireConsent: false` below)
+   * to run analytics always-on without displaying the cookie banner.
    */
   analytics: {
     enabled: envEnableAnalytics,
+    requireConsent: envRequireAnalyticsConsent,
     gtmId:
       (typeof import.meta !== 'undefined' &&
         import.meta.env?.PUBLIC_GTM_ID) ||

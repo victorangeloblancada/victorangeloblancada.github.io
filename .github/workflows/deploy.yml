@@ -38,6 +38,7 @@ jobs:
       - name: Build static site and Pagefind index
         env:
           PUBLIC_ENABLE_ANALYTICS: ${{ vars.PUBLIC_ENABLE_ANALYTICS || 'false' }}
+          PUBLIC_ANALYTICS_CONSENT_REQUIRED: ${{ vars.PUBLIC_ANALYTICS_CONSENT_REQUIRED || 'true' }}
           PUBLIC_GTM_ID: ${{ vars.PUBLIC_GTM_ID || 'GTM-5S5WB7M' }}
           PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID || 'G-ERJECQ081H' }}
         run: npm run build
@@ -48,7 +49,7 @@ jobs:
           test -f dist/blog/tag/bayes/index.html
           test -f dist/blog/2022/12/08/ai-alignment-for-business-owners.html
           test -f dist/blog/2023/01/21/supply-chain-network-design-python-pulp.html
-          test ! -e dist/blog/2026/11/24/migrating-from-jekyll-to-astro.html
+          test -f dist/blog/2026/11/24/migrating-from-jekyll-to-astro.html
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

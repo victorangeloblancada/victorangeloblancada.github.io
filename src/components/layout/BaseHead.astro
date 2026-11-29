@@ -157,18 +157,23 @@ const jsonLd =
       id="analytics-consent-init"
       data-gtm-id={siteConfig.analytics.gtmId}
       data-ga4-id={siteConfig.analytics.ga4Id}
+      data-require-consent={String(siteConfig.analytics.requireConsent)}
     >
       (function () {
         var el = document.getElementById('analytics-consent-init');
         var gtmId = (el && el.getAttribute('data-gtm-id')) || '';
         var ga4Id = (el && el.getAttribute('data-ga4-id')) || '';
+        var requireConsent = !el || el.getAttribute('data-require-consent') !== 'false';
         var CONSENT_KEY = 'analytics_consent';
         window.dataLayer = window.dataLayer || [];
         function gtag() {
           window.dataLayer.push(arguments);
         }
         window.gtag = window.gtag || gtag;
-        gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied' });
+        gtag('consent', 'default', {
+          analytics_storage: requireConsent ? 'denied' : 'granted',
+          ad_storage: 'denied',
+        });
 
         function loadAnalytics() {
           if (window.__analyticsLoaded || !gtmId || !ga4Id) return;
@@ -207,11 +212,15 @@ const jsonLd =
           });
         };
 
-        try {
-          if (localStorage.getItem(CONSENT_KEY) === 'granted') {
-            loadAnalytics();
-          }
-        } catch (_) {}
+        if (!requireConsent) {
+          loadAnalytics();
+        } else {
+          try {
+            if (localStorage.getItem(CONSENT_KEY) === 'granted') {
+              loadAnalytics();
+            }
+          } catch (_) {}
+        }
       })();
     </script>
   )
