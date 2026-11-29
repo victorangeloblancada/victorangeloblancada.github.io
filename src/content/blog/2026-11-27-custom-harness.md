@@ -82,7 +82,7 @@ By $$k = 3$$, the prompt budget drops to roughly 34% of its baseline without los
 
 **Test tools without an LLM.** Dropping a typed Python function into `.harness/local-tools/` exposes it automatically over MCP, while `eh tool new | validate | test | onboard` scaffolds signatures, verifies schemas, and executes units directly—making tools testable software before a model ever touches them.
 
-## 5. The Second Pivot: Standards over Private Abstractions
+## The Second Pivot: Standards over Private Abstractions
 
 By late October, the fifth wish-list requirement forced a harder look at the codebase. Could Claude Code, Codex, or another MCP client load my domain tools directly? No. They were private Python classes coupled to one runtime, and skills were bespoke Markdown files no external client knew how to discover. Without meaning to, I had built a harness that locked in its own author.
 
