@@ -18,9 +18,9 @@ Alfred North Whitehead observed that civilization advances by extending the numb
 
 I did not set out to build one. I set out to find one.
 
-## 1. The wish list
+## The Wish List
 
-The brief was practical. I wanted an engineering and scientific workbench that could:
+The requirement was practical. I wanted an engineering and scientific workbench that could:
 
 1. **Run against any model**, from a frontier cloud API to a 14B parameter model on a single local GPU, without rewriting tools or prompts.
 2. **Execute sandboxed analysis code** on a locked-down corporate laptop with zero administrator privileges.
@@ -34,15 +34,15 @@ The pattern across all of them was unmistakable: **every harness encoded a bet a
 
 So my evaluation notes became a specification, and the specification became a repository.
 
-## 2. Version one: a monolith that worked
+## Version One: A Monolith That Worked
 
-The first build was deliberately blunt. Fifty-eight tools, from RFP fact extraction to PowerPoint deck generation, lived as methods on one `ToolRegistry`. State lived inside a `.agent/` directory: YAML model profiles, SQLite checkpoints, and an append-only `events.jsonl` log. Models were reached through a workflow gateway at first, then over plain OpenAI-compatible HTTP.
+As a minimum viable product, the first build was deliberately blunt. Fifty-eight tools, from RFP fact extraction to PowerPoint deck generation, resided as methods on one `ToolRegistry`. State lived inside a `.agent/` directory: YAML model profiles, SQLite checkpoints, and an append-only `events.jsonl` log. Models were reached through a workflow gateway at first, then over plain OpenAI-compatible HTTP.
 
 It worked, and it accumulated the exact debts you would expect: two checkpoint writers that occasionally disagreed, three separate copies of the ignored-directory list, and a 914-line `cli.py`. A focused refactoring pass removed the duplicate checkpointer, centralized parameter coercion, and shrank the CLI to 260 lines. Out of that cleanup came a rule every later change obeyed:
 
 > One source of truth per concern, and every concern replaceable without touching the others.
 
-## 3. The turn: reading the failure logs
+## The Turn: Reading the Failure Logs
 
 The turning point did not come from an architecture diagram. In September, I sat down with the ten most recent `events.jsonl` traces and cataloged every tool execution flagged `is_error=true`. Every failure fell into one of five buckets:
 
@@ -58,7 +58,7 @@ Not one of those failures was a reasoning failure. Every single one was an inter
 
 That observation became the core design thesis: **treat the model as a capable but erratic collaborator, and move validation, bounding, and recovery into deterministic code.**
 
-## 4. The mechanics that actually mattered
+## The Mechanics That Actually Mattered
 
 **Coerce before validating.** Each tool's JSON Schema drives a pre-validation pass: strip stray control tokens, parse stringified containers safely via `ast.literal_eval`, and cast compatible primitives before schema checks run. Most local-model "tool calling bugs" disappear at this boundary. It is unglamorous code, and almost certainly the highest-leverage code in the repository.
 
@@ -82,7 +82,7 @@ By $$k = 3$$, the prompt budget drops to roughly 34% of its baseline without los
 
 **Test tools without an LLM.** Dropping a typed Python function into `.harness/local-tools/` exposes it automatically over MCP, while `eh tool new | validate | test | onboard` scaffolds signatures, verifies schemas, and executes units directly—making tools testable software before a model ever touches them.
 
-## 5. The second pivot: standards over private abstractions
+## 5. The Second Pivot: Standards over Private Abstractions
 
 By late October, the fifth wish-list requirement forced a harder look at the codebase. Could Claude Code, Codex, or another MCP client load my domain tools directly? No. They were private Python classes coupled to one runtime, and skills were bespoke Markdown files no external client knew how to discover. Without meaning to, I had built a harness that locked in its own author.
 
@@ -95,7 +95,7 @@ Version two replaced every bespoke seam with open conventions:
 
 Switching to open standards also simplified the runtime itself. A plugin toggled off injects zero schemas and zero prompt tokens—meaning tool portability and context discipline turned out to be the same architectural decision.
 
-## 6. The stack, and what earned its keep
+## The Stack, and What Earned its Leep
 
 | Layer | Rationale |
 | :--- | :--- |
@@ -112,11 +112,11 @@ Switching to open standards also simplified the runtime itself. A plugin toggled
 
 One small helper deserves mention: `resolve_execution_mode`. It selects `local` automatically for local backends or context windows below 32,000 tokens, switching to compact system prompts, priority tool subsets, and sequential tool execution; above that threshold, it unlocks `cloud` mode with deferred `ToolSearch` discovery and parallel read-only tool calls. One pure function switches runtime behavior without forcing users to tune flags manually.
 
-## 7. Where the leverage lives
+## Where the Leverage Lives
 
 The core runtime stays deliberately domain-agnostic. Real leverage lives in swap-in MCP plugins: warehouse layout and solution design, RFP fact extraction into a canonical `OpportunityBrief`, financial cost modeling with NPV and IRR, three-tier solution evaluation, and career document analysis. Each is an isolated server toggled on with `eh plugin enable <id>`, paying zero context cost everywhere else.
 
-## 8. Five lessons worth keeping
+## Five Lessons Learned
 
 1. **Read your trace logs before upgrading your model.** One afternoon spent classifying actual failure traces saved weeks of prompt engineering.
 2. **Fix interface noise in code.** Type coercion, log offloading, and transport codecs cost less—and fail more predictably—than scaling parameters.
