@@ -14,7 +14,7 @@ date: 2023-02-09
 image: /assets/images/newspaper.jpg
 description: OpenAI's ChatGPT is a large language model designed to provide conversational AI services, but it is not yet a replacement for search engines.
 dropcap: true
-draft: false
+draft: true
 ---
 
 Like most people, I enjoyed testing OpenAI’s ChatGPT and I was also excited to see what Google’s Bard was capable of. Unlike most people though, I have been following the development of text generation from Markov chains to Andrej Karpathy’s blog post on [The Unreasonable Effectiveness of Recurrent Neural Networks](http://karpathy.github.io/2015/05/21/rnn-effectiveness/). This has allowed me to see past certain misconceptions in the media about both ChatGPT and Bard.
